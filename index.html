@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMJ | Consultoria Operacional de Alto Impacto</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                exend: {
+                    colors: {
+                        brand: {
+                            black: '#050505',
+                            red: '#D72626',
+                            white: '#F5F5F5',
+                            gray: '#8A8A8A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', 'Inter', '"Segoe UI"', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <style>
+        :root {
+            --brand-red: #D72626;
+            --brand-black: #050505;
+        }
+
+        body {
+            background-color: var(--brand-black);
+            color: #F5F5F5;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Cinematic Background */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(215, 38, 38, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 10% 80%, rgba(215, 38, 38, 0.05) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Noise Texture */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: overlay;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-red {
+            background: rgba(215, 38, 38, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(215, 38, 38, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes scrollLeft {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes scrollRight {
+            0% {
+                transform: translateX(-50%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .animate-scroll-left {
+            animation: scrollLeft 40s linear infinite;
+        }
+
+        .animate-scroll-right {
+            animation: scrollRight 40s linear infinite;
+        }
+
+        @keyframes floating {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(0.5deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes glowBreathing {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(215, 38, 38, 0.1);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(215, 38, 38, 0.3);
+            }
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .glow-button {
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 30px rgba(215, 38, 38, 0.4);
+            transform: scale(1.02);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(215, 38, 38, 0.5);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--brand-black);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-red);
+        }
+
+        /* Diagnostic Cards */
+        .card-diagnostic {
+            background: rgba(10, 10, 10, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-diagnostic::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--brand-red);
+            opacity: 0.3;
+            transition: all 0.4s ease;
+        }
+
+        .card-diagnostic:hover {
+            transform: translateY(-5px);
+            border-color: rgba(215, 38, 38, 0.2);
+            box-shadow: 0 10px 40px -10px rgba(215, 38, 38, 0.15);
+            background: rgba(15, 15, 15, 0.6);
+        }
+
+        .card-diagnostic:hover::before {
+            opacity: 1;
+            box-shadow: 0 0 15px var(--brand-red);
+        }
+    </style>
+</head>
+
+<body class="selection:bg-brand-red selection:text-white">
+
+    <div class="bg-glow"></div>
+    <div class="noise"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center transition-all duration-500"
+        id="navbar">
+        <a href="#" class="flex items-center">
+            <img src="logo%20forsee.svg" alt="Forsee" class="h-8 object-contain w-auto">
+        </a>
+
+        <div class="hidden md:flex items-center gap-10">
+            <a href="#metodo" class="text-sm font-medium text-brand-gray hover:text-white transition-colors">Método</a>
+            <a href="#resultados"
+                class="text-sm font-medium text-brand-gray hover:text-white transition-colors">Resultados</a>
+            <a href="#operacoes"
+                class="text-sm font-medium text-brand-gray hover:text-white transition-colors">Operações</a>
+            <a href="#diagnostico"
+                class="text-sm font-medium text-brand-gray hover:text-white transition-colors">Diagnóstico</a>
+        </div>
+
+        <a href="#"
+            class="px-6 py-2.5 bg-brand-red text-white text-xs font-bold uppercase tracking-widest rounded-none hover:bg-red-700 transition-all duration-300 shadow-lg shadow-red-900/20">
+            Diagnóstico Estratégico
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative bg-[#020202] pt-32 min-h-screen flex items-center overflow-hidden px-8 md:px-20">
+
+        <!-- Large Background Image (Right 50% of the ENTIRE screen) -->
+        <div class="absolute right-0 top-0 w-full md:w-[55%] h-full z-0 pointer-events-none overflow-hidden opacity-60 mask-fade-left"
+            style="mask-image: linear-gradient(to right, transparent, black 30%); -webkit-mask-image: linear-gradient(to right, transparent, black 30%);">
+            <img src="ChatGPT%20Image%2019_05_2026,%2012_13_54.png" alt="War Room Background"
+                class="w-full h-full object-cover blur-[8px] grayscale-[80%] opacity-80">
+            <!-- Gradients to blend vertically -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-brand-black/90"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-brand-black via-transparent to-brand-black/60"></div>
+            <div class="absolute inset-0 bg-brand-red/5 mix-blend-overlay"></div>
+        </div>
+
+        <div class="container mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+
+            <!-- Left Content -->
+            <div class="z-10 animate-fade-up" style="animation-delay: 0.2s;">
+                <div class="inline-flex items-center gap-2 px-3 py-1 glass border-white/10 rounded-full mb-8">
+                    <span class="w-1.5 h-1.5 bg-brand-red rounded-full animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gray">DIAGNÓSTICO
+                        OPERACIONAL • LUCRO REAL • SKIN IN THE GAME</span>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl font-normal leading-[1.2] tracking-tight mb-8 text-white text-balance">
+                    Seu caixa está apertando.<br />
+                    Sua receita está crescendo.<br />
+                    <span class="text-brand-red">Isso não é contradição.</span><br />
+                    É restrição.
+                </h1>
+
+                <p
+                    class="text-[15px] md:text-base text-brand-gray font-light leading-relaxed max-w-xl mb-12 text-pretty">
+                    Você já contratou consultoria. Já cortou custo. Já tentou vender mais. O problema continua no mesmo
+                    lugar porque ninguém encontrou a causa real do gargalo operacional.
+                </p>
+
+
+                <div class="flex flex-col sm:flex-row gap-6 mb-16 items-center">
+                    <!-- Primary CTA -->
+                    <a href="#diagnostico-final"
+                        class="glow-button h-[64px] w-full sm:w-[360px] bg-brand-red text-white font-bold rounded-sm flex items-center justify-center gap-2 group relative overflow-hidden transition-all duration-300 flex-shrink-0 shadow-[0_0_20px_rgba(215,38,38,0.3)] hover:shadow-[0_0_30px_rgba(215,38,38,0.5)]">
+                        <div class="flex items-center gap-1.5 z-10">
+                            <span>Identificar</span>
+                            <span
+                                class="hero-rotating-text text-white/90 inline-block text-left w-[120px] transition-opacity duration-300">a
+                                restrição</span>
+                        </div>
+                        <iconify-icon icon="solar:arrow-right-linear"
+                            class="text-xl group-hover:translate-x-1 transition-transform absolute right-5 z-10"></iconify-icon>
+                        <div
+                            class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
+                        </div>
+                    </a>
+
+                    <!-- Secondary CTA -->
+                    <a href="#metodo-faro"
+                        class="h-[64px] px-2 text-brand-gray font-medium hover:text-white transition-colors flex items-center justify-center gap-2 group/sec">
+                        <span
+                            class="border-b border-transparent group-hover/sec:border-brand-red pb-0.5 transition-colors duration-300">Como
+                            funciona o método</span>
+                    </a>
+                </div>
+
+                <!-- Metrics -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/5">
+                    <div>
+                        <p class="text-3xl font-bold tracking-tight text-white">R$2B+</p>
+                        <p class="text-[10px] uppercase tracking-wider text-brand-gray">Em lucro real gerado</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold tracking-tight text-white">20+</p>
+                        <p class="text-[10px] uppercase tracking-wider text-brand-gray">Anos de operação industrial</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold tracking-tight text-white">30 dias</p>
+                        <p class="text-[10px] uppercase tracking-wider text-brand-gray">Primeiros resultados</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold tracking-tight text-white">100%</p>
+                        <p class="text-[10px] uppercase tracking-wider text-brand-gray">Skin in the game</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Content - Visual composition -->
+            <div class="relative h-[700px] flex items-center justify-center animate-fade-up w-full"
+                style="animation-delay: 0.5s;">
+
+                <!-- Decorative Red Glow (Spotlight behind the main card) -->
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-red/20 rounded-full blur-[100px] opacity-70 z-0 pointer-events-none">
+                </div>
+
+                <!-- Main Glass Frame (The "Empty" window that improves visualization) -->
+                <div
+                    class="relative w-full max-w-[500px] aspect-[4/5] rounded-xl overflow-hidden glass p-1 group z-10 shadow-[0_0_80px_rgba(0,0,0,0.6)] border border-white/5">
+                    <div class="w-full h-full relative overflow-hidden rounded-lg bg-brand-black/10">
+
+                        <!-- Clear Image revealed through the card. 
+                             Using a single, high-quality image with a slight scale for the refraction effect. -->
+                        <img src="ChatGPT%20Image%2019_05_2026,%2012_13_54.png" alt="War Room Focus"
+                            class="w-full h-full object-cover object-[center_30%] transition-all duration-1000 group-hover:scale-[1.04] opacity-95">
+
+                        <!-- Subtle glass reflections & Color grading -->
+                        <div
+                            class="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent opacity-30 pointer-events-none mix-blend-overlay">
+                        </div>
+                        <div class="absolute inset-0 shadow-[inset_0_0_50px_rgba(0,0,0,0.8)] pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-brand-red/10 mix-blend-multiply opacity-60 pointer-events-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Cards -->
+                <!-- Card 1: Restrição -->
+                <div class="absolute top-20 -left-10 glass-red bg-brand-black/60 p-6 w-64 floating z-20"
+                    style="animation-delay: 0s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">Restrição
+                            Identificada</span>
+                        <iconify-icon icon="solar:danger-bold-duotone" class="text-brand-red text-xl"></iconify-icon>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-brand-gray text-xs">Setor: <span class="text-white">Produção</span></p>
+                        <p class="text-brand-gray text-xs">Impacto: <span
+                                class="text-brand-red font-bold">R$487k/mês</span></p>
+                    </div>
+                    <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-brand-red w-3/4"></div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Receita Gerada -->
+                <div class="absolute top-1/2 -right-8 glass bg-brand-black/60 p-6 w-56 floating z-30"
+                    style="animation-delay: 1.5s;">
+                    <div class="flex items-center gap-2 mb-2">
+                        <iconify-icon icon="solar:chart-2-bold-duotone" class="text-green-500"></iconify-icon>
+                        <span class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase">Receita
+                            gerada</span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-4xl font-bold tracking-tight text-white">+ 18,7%</p>
+                    </div>
+                    <p class="text-[10px] text-brand-gray mt-1 uppercase">em 43 dias de intervenção</p>
+                </div>
+
+                <!-- Card 3: Caixa Operacional -->
+                <div class="absolute bottom-10 left-10 glass-red bg-brand-black/60 p-6 w-72 floating z-20"
+                    style="animation-delay: 0.8s;">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase">Caixa
+                            Operacional</span>
+                        <span
+                            class="px-2 py-0.5 bg-brand-red/20 text-brand-red text-[8px] font-bold rounded-sm">CRÍTICO</span>
+                    </div>
+                    <div class="flex items-baseline gap-3 mb-2">
+                        <p class="text-3xl font-bold tracking-tight text-white">72 dias</p>
+                        <p class="text-xs text-brand-gray">restantes</p>
+                    </div>
+                    <div class="flex gap-1 h-1.5">
+                        <div class="flex-1 bg-brand-red"></div>
+                        <div class="flex-1 bg-brand-red"></div>
+                        <div class="flex-1 bg-white/10"></div>
+                        <div class="flex-1 bg-white/10"></div>
+                        <div class="flex-1 bg-white/10"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Seção de Diagnósticos -->
+    <section id="diagnostico" class="relative bg-[#080808] py-32 px-8 md:px-20 overflow-hidden">
+        <!-- Background elements for section -->
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-brand-red/3 via-transparent to-brand-red/5 pointer-events-none">
+        </div>
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[1px] bg-gradient-to-r from-transparent via-brand-red/20 to-transparent">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-red/8 rounded-full blur-[150px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto max-w-5xl">
+            <!-- Header -->
+            <div class="text-center mb-20 animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 glass border-white/10 rounded-full mb-6">
+                    <span class="w-1.5 h-1.5 bg-brand-gray rounded-full"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gray">DIAGNÓSTICOS
+                        RECORRENTES</span>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-white text-balance">
+                    Você reconhece algum desses?
+                </h2>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Card 1 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">CAIXA</span>
+                        <span
+                            class="px-2 py-0.5 bg-brand-red/10 text-brand-red text-[8px] font-bold rounded-sm border border-brand-red/20 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">crítico</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        Faturamento subiu. Caixa afundou.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Você cresceu a receita e
+                        no dia 5 não sabe se paga o fornecedor.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.2s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span
+                            class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">CONSULTORIAS</span>
+                        <span
+                            class="px-2 py-0.5 bg-white/5 text-brand-gray text-[8px] font-bold rounded-sm border border-white/10 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">execução</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        Você já pagou por três consultorias.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Cada uma entregou um
+                        relatório. Nenhuma ficou para executar. O problema continua igual.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">GARGALO</span>
+                        <span
+                            class="px-2 py-0.5 bg-brand-red/10 text-brand-red text-[8px] font-bold rounded-sm border border-brand-red/20 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">restrição</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        Você virou o gargalo da sua própria empresa.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Toda decisão passa por
+                        você. A operação para quando você para.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.4s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">NÚMEROS</span>
+                        <span
+                            class="px-2 py-0.5 bg-white/5 text-brand-gray text-[8px] font-bold rounded-sm border border-white/10 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">risco</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        O ERP diz uma coisa. O caixa diz outra.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Você não confia nos seus
+                        próprios números.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.5s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">OPERACIONAL</span>
+                        <span
+                            class="px-2 py-0.5 bg-brand-red/10 text-brand-red text-[8px] font-bold rounded-sm border border-brand-red/20 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">gargalo</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        Você quer sair do operacional. Não consegue.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Toda vez que tenta, alguma
+                        coisa quebra.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card-diagnostic p-8 rounded-lg group animate-fade-up" style="animation-delay: 0.6s;">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase">CAPITAL</span>
+                        <span
+                            class="px-2 py-0.5 bg-brand-red/10 text-brand-red text-[8px] font-bold rounded-sm border border-brand-red/20 opacity-40 group-hover:opacity-100 transition-opacity uppercase tracking-wider">caixa</span>
+                    </div>
+                    <p
+                        class="text-xl font-medium text-white mb-3 tracking-tight group-hover:text-brand-red transition-colors duration-300 text-pretty">
+                        A única oferta de capital queria metade da empresa.</p>
+                    <p class="text-sm text-brand-gray font-light leading-relaxed text-pretty">Você sabia que era
+                        injusto. Mas não tinha outra saída visível.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section id="manifesto"
+        class="relative bg-[#050505] py-32 md:py-48 px-8 md:px-20 min-h-screen flex items-center border-t border-white/5">
+        <!-- Background with enhanced red gradients -->
+        <div
+            class="absolute inset-0 bg-gradient-to-tr from-brand-red/5 via-transparent to-brand-red/3 pointer-events-none">
+        </div>
+        <div
+            class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-red/10 rounded-full blur-[150px] -z-10 pointer-events-none translate-x-1/3 -translate-y-1/3">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-brand-red/8 rounded-full blur-[120px] -z-10 pointer-events-none -translate-x-1/3 translate-y-1/3">
+        </div>
+
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <!-- Header -->
+            <div class="mb-32 md:mb-48 animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 glass border-white/10 rounded-full mb-12">
+                    <span class="w-1.5 h-1.5 bg-brand-red rounded-full shadow-[0_0_8px_rgba(215,38,38,0.8)]"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-gray">MANIFESTO
+                        OPERACIONAL</span>
+                </div>
+
+                <h2 class="text-4xl md:text-5xl font-black leading-[1.05] tracking-tighter text-white text-balance">
+                    EBITDA é narrativa.<br />
+                    Caixa é <span class="italic text-brand-red font-serif"
+                        style="text-shadow: 0 0 40px rgba(215,38,38,0.3);">fato.</span>
+                </h2>
+            </div>
+
+            <!-- Editorial Blocks - Redesigned with Clear Timeline -->
+            <div class="relative max-w-6xl mx-auto">
+                <!-- Vertical Timeline Line (Centered with badges) -->
+                <div
+                    class="absolute left-6 md:left-9 top-0 bottom-0 w-[2px] bg-gradient-to-b from-brand-red/50 via-brand-red/30 to-transparent z-0">
+                </div>
+
+                <div class="space-y-24 md:space-y-32">
+                    <!-- Block 1 -->
+                    <div class="relative pl-20 md:pl-32 animate-fade-up" style="animation-delay: 0.1s;">
+                        <!-- Number Badge -->
+                        <div
+                            class="absolute left-0 md:left-1 top-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#0a0a0a] border-2 border-brand-red/40 flex items-center justify-center z-10 shadow-lg">
+                            <span class="text-xl md:text-2xl font-black text-brand-red">01</span>
+                        </div>
+
+                        <!-- Category Label -->
+                        <div class="mb-6">
+                            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red/70">Gestão
+                                Tradicional</span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="glass border-brand-red/10 p-8 md:p-12 rounded-xl relative overflow-hidden">
+                            <div
+                                class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-brand-red/50 to-transparent">
+                            </div>
+                            <p class="text-xl md:text-2xl text-brand-gray font-light leading-relaxed tracking-tight">
+                                Você foi treinado a perseguir margem. A gestão contábil ensina isso. O ERP reforça isso.
+                                A consultoria vende isso.
+                            </p>
+                            <p class="text-xl md:text-2xl text-white font-medium leading-relaxed tracking-tight mt-6">
+                                Enquanto isso, o caixa afunda.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Block 2 -->
+                    <div class="relative pl-20 md:pl-32 animate-fade-up" style="animation-delay: 0.2s;">
+                        <!-- Number Badge -->
+                        <div
+                            class="absolute left-0 md:left-1 top-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#0a0a0a] border-2 border-brand-red/40 flex items-center justify-center z-10 shadow-lg">
+                            <span class="text-xl md:text-2xl font-black text-brand-red">02</span>
+                        </div>
+
+                        <!-- Category Label -->
+                        <div class="mb-6">
+                            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red/70">Falso
+                                Diagnóstico</span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="glass border-white/5 p-8 md:p-12 rounded-xl">
+                            <p class="text-xl md:text-2xl text-brand-gray font-light leading-relaxed">
+                                Vender mais não resolve restrição de operação. Cortar custo não resolve gargalo de
+                                decisão.
+                            </p>
+                            <p class="text-xl md:text-2xl text-white font-medium leading-relaxed mt-6">
+                                Relatório de 50 páginas não resolve nada se ninguém executa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Block 3 - Pull Quote Destacado -->
+                    <div class="relative py-16 animate-fade-up" style="animation-delay: 0.3s;">
+                        <div class="absolute inset-0 bg-brand-red/8 blur-[100px] -z-10 rounded-full"></div>
+
+                        <!-- Number Badge (Floating) -->
+                        <div
+                            class="absolute left-0 md:left-1 top-1/2 -translate-y-1/2 w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-red border-2 border-brand-red/60 flex items-center justify-center z-10 shadow-[0_0_40px_rgba(215,38,38,0.4)]">
+                            <span class="text-2xl md:text-3xl font-black text-white">03</span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="pl-20 md:pl-32 max-w-5xl">
+                            <div class="mb-6">
+                                <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red">A
+                                    Verdade</span>
+                            </div>
+                            <p
+                                class="text-2xl md:text-3xl text-brand-gray font-bold tracking-tight leading-relaxed mb-6">
+                                Se o dono é o gargalo, não existe plano de crescimento.
+                            </p>
+                            <p class="text-2xl md:text-3xl text-white font-black tracking-tight leading-relaxed">
+                                Existe plano de <span class="text-brand-red italic font-serif">exaustão.</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Block 4 -->
+                    <div class="relative pl-20 md:pl-32 animate-fade-up" style="animation-delay: 0.4s;">
+                        <!-- Number Badge -->
+                        <div
+                            class="absolute left-0 md:left-1 top-0 w-12 h-12 md:w-16 md:h-16 rounded-full bg-[#0a0a0a] border-2 border-brand-red/40 flex items-center justify-center z-10 shadow-lg">
+                            <span class="text-xl md:text-2xl font-black text-brand-red">04</span>
+                        </div>
+
+                        <!-- Category Label -->
+                        <div class="mb-6">
+                            <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red/70">Ponto de
+                                Ruptura</span>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="glass border-brand-red/10 p-8 md:p-12 rounded-xl relative overflow-hidden">
+                            <div
+                                class="absolute bottom-0 right-0 w-full h-[1px] bg-gradient-to-l from-brand-red/50 to-transparent">
+                            </div>
+                            <p class="text-xl md:text-2xl text-brand-gray font-light leading-relaxed">
+                                Quando o distress chegou, apareceu o fundo abutre.
+                            </p>
+                            <p class="text-xl md:text-2xl text-brand-gray font-light leading-relaxed mt-6">
+                                Com valuation injusto. Com pressa. Com condições que você nunca aceitaria em outro
+                                momento.
+                            </p>
+                            <p class="text-xl md:text-2xl text-brand-red font-medium leading-relaxed mt-6">
+                                Porque era a única saída que alguém te mostrou.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing -->
+            <div class="mt-48 text-center animate-fade-up" style="animation-delay: 0.5s;">
+                <div class="w-px h-32 bg-gradient-to-b from-brand-red/40 to-transparent mx-auto mb-16"></div>
+                <h3
+                    class="text-3xl md:text-4xl font-bold tracking-tight text-white mb-6 leading-[1.2] text-balance mx-auto max-w-4xl">
+                    A Forsee existe porque essa saída<br />
+                    <span class="text-brand-red italic font-serif">não deveria ser a única.</span>
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strong Divider between Manifesto and Engenharia -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-brand-red/40 to-transparent"></div>
+
+    <!-- Engenharia de Lucro Section -->
+    <section id="engenharia"
+        class="relative bg-[#070707] py-32 md:py-48 px-8 md:px-20 min-h-screen overflow-hidden border-t border-white/5">
+        <!-- Abstract Background Grids -->
+        <div
+            class="absolute inset-0 bg-gradient-to-b from-brand-red/3 via-transparent to-brand-red/5 pointer-events-none">
+        </div>
+        <div
+            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSA0MCAwIEwgMCAwIDAgNDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsIDI1NSwgMjU1LCAwLjAzKSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-50 -z-10 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)] -webkit-mask-image:-webkit-radial-gradient(ellipse_at_center,black_20%,transparent_70%)">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[1200px] h-[800px] bg-brand-red/10 rounded-full blur-[150px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto max-w-7xl relative z-10">
+            <!-- Header -->
+            <div class="text-center mb-32 animate-fade-up">
+                <h2
+                    class="text-4xl md:text-5xl font-black leading-[1.05] tracking-tighter text-white mb-10 text-balance">
+                    NÃO SOMOS CONSULTORIA.<br />
+                    SOMOS <span class="italic text-brand-red font-serif"
+                        style="text-shadow: 0 0 40px rgba(215,38,38,0.3);">ENGENHARIA DE LUCRO.</span>
+                </h2>
+                <p
+                    class="text-2xl md:text-3xl text-brand-gray font-light max-w-4xl mx-auto leading-[1.4] tracking-tight text-pretty">
+                    Método e canal no mesmo lugar. Entramos pela restrição.<br />
+                    Executamos como sócios. Respondemos pelo resultado.
+                </p>
+            </div>
+
+            <!-- Pillars Grid -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-40">
+
+                <!-- Pilar 1: Método -->
+                <div class="relative group p-10 md:p-12 rounded-xl bg-[#080808]/80 backdrop-blur-xl border border-white/5 hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2 animate-fade-up"
+                    style="animation-delay: 0.1s;">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-brand-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl">
+                    </div>
+
+                    <!-- Abstract Graphic: Flows/Lines -->
+                    <div
+                        class="h-32 mb-10 border-b border-white/5 relative overflow-hidden flex items-center justify-center">
+                        <div
+                            class="absolute w-[200%] h-px bg-gradient-to-r from-transparent via-brand-red to-transparent opacity-50 group-hover:translate-x-10 transition-transform duration-1000">
+                        </div>
+                        <div
+                            class="w-12 h-12 rounded-full border border-brand-red/30 flex items-center justify-center bg-brand-black z-10 group-hover:scale-110 transition-transform duration-500">
+                            <div class="w-2 h-2 bg-brand-red rounded-full shadow-[0_0_10px_rgba(215,38,38,1)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span
+                            class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase block mb-4">MÉTODO</span>
+                        <h3 class="text-3xl font-bold text-white mb-6 text-balance">FARO</h3>
+                        <div class="space-y-4 text-brand-gray text-base leading-relaxed font-light">
+                            <p class="text-pretty">Diagnóstico que começa pela restrição real, não pelo sintoma.</p>
+                            <p class="text-pretty">Lucro real no lugar de EBITDA. Caixa real no lugar de P&L.</p>
+                            <p class="text-white font-medium pt-2 text-pretty">Sequência de execução, não lista de
+                                recomendações.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Canal -->
+                <div class="relative group p-10 md:p-12 rounded-xl bg-[#080808]/80 backdrop-blur-xl border border-white/5 hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2 animate-fade-up"
+                    style="animation-delay: 0.2s;">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-brand-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl">
+                    </div>
+
+                    <!-- Abstract Graphic: Network/Nodes -->
+                    <div
+                        class="h-32 mb-10 border-b border-white/5 relative overflow-hidden flex items-center justify-center">
+                        <div class="flex gap-6 group-hover:gap-10 transition-all duration-700 items-center">
+                            <div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+                            <div class="w-1.5 h-1.5 bg-white/20 rounded-full"></div>
+                            <div class="w-2.5 h-2.5 bg-brand-red rounded-full shadow-[0_0_15px_rgba(215,38,38,1)]">
+                            </div>
+                        </div>
+                        <div class="absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -z-10"></div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span
+                            class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase block mb-4">CANAL</span>
+                        <h3 class="text-3xl font-bold text-white mb-6 text-balance">Rede Institucional</h3>
+                        <div class="space-y-4 text-brand-gray text-base leading-relaxed font-light">
+                            <p class="text-pretty">Goldratt Israel. IEMI.</p>
+                            <p class="text-pretty">Inteligência setorial que nenhum consultor independente tem acesso.
+                            </p>
+                            <p class="text-white font-medium pt-2 text-pretty">Quando o caso exige escala, a rede
+                                absorve sem perder método.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Execução -->
+                <div class="relative group p-10 md:p-12 rounded-xl bg-[#080808]/80 backdrop-blur-xl border border-brand-red/30 hover:border-brand-red/60 transition-all duration-500 hover:-translate-y-2 animate-fade-up shadow-[0_0_40px_rgba(215,38,38,0.05)] hover:shadow-[0_0_60px_rgba(215,38,38,0.15)]"
+                    style="animation-delay: 0.3s;">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-b from-brand-red/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl">
+                    </div>
+
+                    <!-- Abstract Graphic: Core/Operator -->
+                    <div
+                        class="h-32 mb-10 border-b border-brand-red/20 relative overflow-hidden flex items-center justify-center">
+                        <div
+                            class="w-16 h-16 border border-brand-red/40 rotate-45 group-hover:rotate-90 transition-transform duration-700 flex items-center justify-center">
+                            <div class="w-8 h-8 bg-brand-red shadow-[0_0_30px_rgba(215,38,38,0.8)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10">
+                        <span
+                            class="text-[10px] font-bold text-brand-red tracking-[0.2em] uppercase block mb-4">EXECUÇÃO</span>
+                        <h3 class="text-3xl font-bold text-white mb-6 text-balance">Sócio Operador</h3>
+                        <div class="space-y-4 text-brand-gray text-base leading-relaxed font-light">
+                            <p class="text-pretty">Não mandamos consultor.</p>
+                            <p class="text-pretty">Entramos como sócios operadores. Temos risco na mesa.</p>
+                            <p class="text-white font-bold text-lg pt-2 tracking-tight text-pretty">Respondemos pelo
+                                resultado. Se não entregamos, não cobramos.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Final Closing -->
+            <div class="text-center animate-fade-up" style="animation-delay: 0.5s;">
+                <div
+                    class="inline-block p-1 rounded-full bg-gradient-to-r from-transparent via-brand-red/50 to-transparent mb-12">
+                    <div class="w-32 h-px"></div>
+                </div>
+                <h3
+                    class="text-3xl md:text-4xl font-black tracking-tighter text-white leading-[1.1] text-balance mx-auto max-w-4xl">
+                    Consultoria entrega opinião.<br />
+                    <span
+                        class="text-brand-red font-serif italic font-light drop-shadow-[0_0_30px_rgba(215,38,38,0.4)]">Nós
+                        respondemos pelo caixa.</span>
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Método FARO Section -->
+    <section id="metodo-faro"
+        class="relative bg-[#060606] py-32 md:py-48 px-8 md:px-20 min-h-screen border-t border-white/5 overflow-hidden">
+        <!-- Animated Background -->
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-bl from-brand-red/4 via-transparent to-brand-red/3 pointer-events-none">
+        </div>
+
+        <!-- Animated Gradient Orbs -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Orb 1 - Top Left -->
+            <div class="absolute top-[-10%] left-[-5%] w-[700px] h-[700px] bg-brand-red/15 rounded-full blur-[120px] animate-pulse"
+                style="animation-duration: 8s;"></div>
+
+            <!-- Orb 2 - Bottom Right -->
+            <div class="absolute bottom-[-10%] right-[-5%] w-[600px] h-[600px] bg-brand-red/12 rounded-full blur-[140px] animate-pulse"
+                style="animation-duration: 6s; animation-delay: 2s;"></div>
+
+            <!-- Orb 3 - Center -->
+            <div class="absolute top-[30%] right-[10%] w-[500px] h-[500px] bg-white/8 rounded-full blur-[100px] animate-pulse"
+                style="animation-duration: 10s; animation-delay: 4s;"></div>
+
+            <!-- Orb 4 - Extra for more visibility -->
+            <div class="absolute top-[50%] left-[5%] w-[400px] h-[400px] bg-brand-red/10 rounded-full blur-[90px] animate-pulse"
+                style="animation-duration: 7s; animation-delay: 1s;"></div>
+        </div>
+
+        <!-- Floating Particles -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Particle 1 -->
+            <div class="absolute w-3 h-3 bg-brand-red/50 rounded-full"
+                style="top: 20%; left: 10%; animation: float-up 15s infinite linear;"></div>
+
+            <!-- Particle 2 -->
+            <div class="absolute w-4 h-4 bg-brand-red/40 rounded-full"
+                style="top: 60%; left: 20%; animation: float-up 12s infinite linear; animation-delay: 3s;"></div>
+
+            <!-- Particle 3 -->
+            <div class="absolute w-3 h-3 bg-white/40 rounded-full"
+                style="top: 40%; right: 15%; animation: float-up 18s infinite linear; animation-delay: 6s;"></div>
+
+            <!-- Particle 4 -->
+            <div class="absolute w-4 h-4 bg-brand-red/35 rounded-full"
+                style="top: 70%; right: 25%; animation: float-up 14s infinite linear; animation-delay: 9s;"></div>
+
+            <!-- Particle 5 -->
+            <div class="absolute w-3 h-3 bg-white/35 rounded-full"
+                style="top: 30%; left: 30%; animation: float-up 16s infinite linear; animation-delay: 12s;"></div>
+
+            <!-- Extra Particles -->
+            <div class="absolute w-2 h-2 bg-brand-red/45 rounded-full"
+                style="top: 50%; left: 40%; animation: float-up 13s infinite linear; animation-delay: 2s;"></div>
+            <div class="absolute w-3 h-3 bg-white/30 rounded-full"
+                style="top: 80%; right: 10%; animation: float-up 17s infinite linear; animation-delay: 5s;"></div>
+            <div class="absolute w-2 h-2 bg-brand-red/40 rounded-full"
+                style="top: 25%; right: 35%; animation: float-up 14s infinite linear; animation-delay: 8s;"></div>
+        </div>
+
+        <!-- Animated Line Rays -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute w-[1px] h-[1000px] bg-gradient-to-b from-brand-red/0 via-brand-red/15 to-brand-red/0 left-[15%] -top-32 rotate-12 animate-pulse"
+                style="animation-duration: 5s;"></div>
+            <div class="absolute w-[1px] h-[1500px] bg-gradient-to-b from-brand-red/0 via-white/5 to-brand-red/0 right-[20%] -top-64 -rotate-12 animate-pulse"
+                style="animation-duration: 7s;"></div>
+        </div>
+
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <!-- Header -->
+            <div class="mb-40 animate-fade-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1 glass border-brand-red/20 rounded-full mb-10">
+                    <span class="w-1.5 h-1.5 bg-brand-red rounded-full"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-red">MÉTODO
+                        OPERACIONAL</span>
+                </div>
+
+                <h2
+                    class="text-4xl md:text-5xl font-black leading-[1.05] tracking-tighter text-white mb-10 text-balance">
+                    O FARO não é diagnóstico.<br />
+                    É <span class="italic text-brand-red font-serif"
+                        style="text-shadow: 0 0 40px rgba(215,38,38,0.3);">filtro cirúrgico.</span>
+                </h2>
+                <div class="max-w-3xl border-l-2 border-white/10 pl-8">
+                    <p class="text-2xl md:text-3xl text-brand-gray font-light leading-relaxed text-pretty">
+                        Quatro pilares em sequência obrigatória.<br />
+                        Cada um depende do anterior.<br />
+                        <span class="text-white font-medium mt-4 block">Ordem errada, resultado errado.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- The FARO Protocol (Vertical Connected Layout) -->
+            <div class="relative max-w-5xl mx-auto mb-48">
+                <!-- Vertical connecting line -->
+                <div
+                    class="absolute top-10 bottom-10 left-[40px] md:left-[60px] w-[2px] bg-gradient-to-b from-brand-red/50 via-white/10 to-transparent z-0">
+                </div>
+
+                <!-- Pilar 1: Fluxo -->
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-16 items-start mb-20 group animate-fade-up"
+                    style="animation-delay: 0.1s;">
+                    <div class="w-[80px] md:w-[120px] flex-shrink-0 flex justify-center relative">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-brand-black border-2 border-brand-red rounded-full flex items-center justify-center z-20 group-hover:scale-125 transition-transform duration-500 shadow-[0_0_15px_rgba(215,38,38,0.5)]">
+                            <div class="w-1.5 h-1.5 bg-brand-red rounded-full"></div>
+                        </div>
+                        <span
+                            class="text-7xl md:text-[120px] font-black text-white/[0.06] tracking-tighter group-hover:text-white/12 transition-colors duration-700 leading-none">F</span>
+                    </div>
+                    <div class="flex-1 glass border-brand-red/5 p-6 md:p-8 rounded-xl">
+                        <span class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-3">01 —
+                            Fluxo</span>
+                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight leading-snug">
+                            Antes de qualquer movimento, o caixa decide o tempo.
+                        </h3>
+                        <p class="text-sm md:text-base text-brand-gray font-light leading-relaxed">
+                            Sem entender o fluxo real, qualquer prescrição é chute. O tempo de sobrevida dita a
+                            agressividade da ação.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilar 2: Arquitetura -->
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-16 items-start mb-20 group animate-fade-up"
+                    style="animation-delay: 0.2s;">
+                    <div class="w-[80px] md:w-[120px] flex-shrink-0 flex justify-center relative">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-brand-black border border-white/20 rounded-full flex items-center justify-center z-20 group-hover:scale-125 transition-transform duration-500 group-hover:border-brand-red">
+                        </div>
+                        <span
+                            class="text-7xl md:text-[120px] font-black text-white/[0.06] tracking-tighter group-hover:text-white/12 transition-colors duration-700 leading-none">A</span>
+                    </div>
+                    <div class="flex-1 glass border-white/5 p-6 md:p-8 rounded-xl">
+                        <span class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-3">02 —
+                            Arquitetura</span>
+                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight leading-snug">
+                            Quem decide o quê, em que velocidade.
+                        </h3>
+                        <p class="text-sm md:text-base text-brand-gray font-light leading-relaxed mb-3">
+                            Se o dono decide tudo, a empresa tem a capacidade de uma pessoa só.
+                        </p>
+                        <p class="text-sm md:text-base text-white font-medium leading-relaxed">
+                            Essa é a restrição mais invisível e a mais cara.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilar 3: Restrição (Dramatic) -->
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-16 items-start mb-20 group animate-fade-up"
+                    style="animation-delay: 0.3s;">
+                    <div class="absolute inset-0 bg-brand-red/10 blur-[120px] -z-10 rounded-full opacity-70"></div>
+
+                    <div class="w-[80px] md:w-[120px] flex-shrink-0 flex justify-center relative">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-brand-red rounded-full flex items-center justify-center z-20 shadow-[0_0_50px_rgba(215,38,38,1)] group-hover:scale-110 transition-transform duration-500">
+                            <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                        </div>
+                        <span
+                            class="text-7xl md:text-[120px] font-black text-brand-red/20 tracking-tighter group-hover:text-brand-red/40 group-hover:drop-shadow-[0_0_60px_rgba(215,38,38,0.6)] transition-all duration-700 leading-none">R</span>
+                    </div>
+                    <div class="flex-1 glass-red p-6 md:p-8 rounded-xl border-brand-red/20">
+                        <span class="text-[10px] font-bold text-brand-red tracking-[0.3em] uppercase block mb-3">03 —
+                            Restrição</span>
+                        <h3
+                            class="text-lg md:text-xl font-black text-white mb-3 tracking-tight leading-snug drop-shadow-sm">
+                            Uma. Só uma.
+                        </h3>
+                        <p class="text-sm md:text-base text-brand-gray font-light leading-relaxed mb-3">
+                            Mover qualquer coisa fora da restrição é desperdício de energia e de dinheiro.
+                        </p>
+                        <p class="text-sm md:text-base text-brand-red font-medium leading-relaxed drop-shadow-sm">
+                            O FARO isola onde o sistema está de fato limitado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilar 4: Operação -->
+                <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-16 items-start group animate-fade-up"
+                    style="animation-delay: 0.4s;">
+                    <div class="w-[80px] md:w-[120px] flex-shrink-0 flex justify-center relative">
+                        <div
+                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-brand-black border border-white/20 rounded-full flex items-center justify-center z-20 group-hover:scale-125 transition-transform duration-500 group-hover:border-brand-red">
+                        </div>
+                        <span
+                            class="text-7xl md:text-[120px] font-black text-white/[0.06] tracking-tighter group-hover:text-white/12 transition-colors duration-700 leading-none">O</span>
+                    </div>
+                    <div class="flex-1 glass border-white/5 p-6 md:p-8 rounded-xl">
+                        <span class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-3">04 —
+                            Operação</span>
+                        <h3 class="text-lg md:text-xl font-bold text-white mb-3 tracking-tight leading-snug">
+                            Onde o resultado acontece.
+                        </h3>
+                        <p class="text-sm md:text-base text-brand-gray font-light leading-relaxed">
+                            É onde a restrição se materializa no chão. É onde o resultado acontece ou não acontece.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Block: Sequência -->
+            <div class="max-w-6xl mx-auto grid md:grid-cols-12 gap-12 items-center bg-[#050505] backdrop-blur-2xl border border-white/5 hover:border-brand-red/20 transition-colors duration-700 rounded-none p-10 md:p-16 relative overflow-hidden animate-fade-up"
+                style="animation-delay: 0.5s;">
+                <div
+                    class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent opacity-50">
+                </div>
+
+                <div class="md:col-span-5">
+                    <span
+                        class="text-[10px] font-bold text-brand-gray tracking-[0.4em] uppercase block mb-4">PROTOCOLO</span>
+                    <h3 class="text-2xl md:text-3xl font-black text-white leading-tight tracking-tighter">
+                        Sequência Cirúrgica.
+                    </h3>
+                </div>
+
+                <div class="md:col-span-7 border-l border-white/10 pl-0 md:pl-12">
+                    <p class="text-lg md:text-xl text-brand-gray font-light leading-relaxed mb-8">
+                        A ordem cirúrgica dos movimentos. Item certo na ordem errada é paciente certo na sala errada.
+                    </p>
+                    <div class="space-y-4 text-white font-bold text-xs tracking-[0.2em] uppercase">
+                        <div class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 bg-brand-red shadow-[0_0_10px_rgba(215,38,38,0.8)]"></div> <span>O
+                                FARO define O QUÊ</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 bg-brand-red shadow-[0_0_10px_rgba(215,38,38,0.8)]"></div> <span>EM
+                                QUE ORDEM</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1.5 h-1.5 bg-brand-red shadow-[0_0_10px_rgba(215,38,38,0.8)]"></div> <span>COM
+                                QUE PRIORIDADE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Block -->
+            <div class="mt-32 md:mt-40 text-center max-w-4xl mx-auto animate-fade-up" style="animation-delay: 0.6s;">
+                <iconify-icon icon="solar:quote-left-bold-duotone"
+                    class="text-4xl md:text-5xl text-brand-red/30 mb-8 drop-shadow-[0_0_15px_rgba(215,38,38,0.3)]"></iconify-icon>
+                <h4
+                    class="text-xl md:text-2xl font-light tracking-tight text-white mb-10 leading-relaxed mx-auto max-w-3xl">
+                    “O FARO identificou em 15 minutos o que duas consultorias não encontraram em seis meses."
+                </h4>
+                <div class="flex flex-col items-center justify-center gap-2">
+                    <div class="w-10 h-px bg-brand-red/50 mb-3"></div>
+                    <span class="text-xs font-bold text-white tracking-[0.2em] uppercase">Diretor de Operações</span>
+                    <span class="text-[10px] text-brand-gray tracking-wider uppercase">Indústria Metalúrgica, MG</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Strong Divider between Método FARO and Resultados -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-brand-red/40 to-transparent"></div>
+
+    <!-- Resultados Section with Parallax Background -->
+    <section id="resultados"
+        class="relative bg-[#030303] py-32 md:py-48 px-8 md:px-20 min-h-screen border-t border-white/5 overflow-hidden">
+        <!-- Abstract Background -->
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.04] mix-blend-overlay pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[1000px] h-[800px] bg-brand-red/8 rounded-full blur-[150px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto max-w-7xl relative z-10">
+            <!-- Header -->
+            <div class="mb-24 md:mb-32 animate-fade-up">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 mb-8 border border-brand-red/20 rounded-full glass-red">
+                    <div class="w-1.5 h-1.5 bg-brand-red rounded-full"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white pr-2">RESULTADOS
+                        OPERACIONAIS</span>
+                </div>
+
+                <h2
+                    class="text-3xl md:text-4xl font-black leading-[1.05] tracking-tighter text-white mb-6 text-balance">
+                    Não falamos de projetos entregues. Falamos de caixa destravado.
+                </h2>
+                <h3 class="text-lg md:text-xl font-light text-white mb-12 leading-[1.3] text-balance mx-auto max-w-3xl">
+                    <span class="italic text-brand-red font-serif drop-shadow-[0_0_20px_rgba(215,38,38,0.3)]">Restrição
+                        movida. Exit em múltiplo justo.</span>
+                </h3>
+                <p class="text-base md:text-lg text-brand-gray font-light max-w-3xl leading-relaxed">
+                    Empresas que já passaram pelo FARO e reestruturaram o próprio sistema operacional.
+                </p>
+            </div>
+
+            <!-- Metrics / Indicators Overlay -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 mb-20 animate-fade-up"
+                style="animation-delay: 0.1s;">
+                <div
+                    class="glass border-brand-red/10 p-4 md:p-6 rounded-lg text-center hover:border-brand-red/30 transition-colors duration-300">
+                    <span class="text-[9px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-2">MÉTRICA
+                        01</span>
+                    <p class="text-base md:text-lg text-white font-medium tracking-tight">Caixa destravado</p>
+                </div>
+                <div
+                    class="glass border-white/5 p-4 md:p-6 rounded-lg text-center hover:border-brand-red/20 transition-colors duration-300">
+                    <span class="text-[9px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-2">MÉTRICA
+                        02</span>
+                    <p class="text-base md:text-lg text-white font-medium tracking-tight">Restrição eliminada</p>
+                </div>
+                <div
+                    class="glass border-white/5 p-4 md:p-6 rounded-lg text-center hover:border-brand-red/20 transition-colors duration-300">
+                    <span class="text-[9px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-2">MÉTRICA
+                        03</span>
+                    <p class="text-base md:text-lg text-white font-medium tracking-tight">Margem recuperada</p>
+                </div>
+                <div
+                    class="glass border-white/5 p-4 md:p-6 rounded-lg text-center hover:border-brand-red/20 transition-colors duration-300">
+                    <span class="text-[9px] font-bold text-brand-gray tracking-[0.3em] uppercase block mb-2">MÉTRICA
+                        04</span>
+                    <p class="text-base md:text-lg text-white font-medium tracking-tight">Governança operacional</p>
+                </div>
+            </div>
+
+            <!-- Infinite Logos Carousel -->
+            <div class="animate-fade-up border-t border-b border-white/5" style="animation-delay: 0.2s;">
+                <div
+                    class="relative overflow-hidden w-full group py-16 bg-gradient-to-b from-white/[0.01] to-transparent">
+
+                    <!-- Edges Fade Overlay -->
+                    <div
+                        class="absolute inset-y-0 left-0 w-20 md:w-40 bg-gradient-to-r from-brand-black to-transparent z-10 pointer-events-none">
+                    </div>
+                    <div
+                        class="absolute inset-y-0 right-0 w-20 md:w-40 bg-gradient-to-l from-brand-black to-transparent z-10 pointer-events-none">
+                    </div>
+
+                    <!-- Row 1: Scrolling Left -->
+                    <div class="flex w-max animate-scroll-left group-hover:[animation-play-state:paused] mb-16">
+                        <div class="flex items-center gap-12 md:gap-20 pr-12 md:pr-20">
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_10_2a051f32c_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_11_f3adc55d5_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_12_26d46b2a3_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_13_ce2387ead_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_14_683e819ef_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_15_6da0e2541_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_16_32352cd06_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_17_c4e26fd9f_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_18_ad7f27bfb_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-20 pr-12 md:pr-20" aria-hidden="true">
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_10_2a051f32c_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_11_f3adc55d5_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_12_26d46b2a3_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_13_ce2387ead_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_14_683e819ef_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_15_6da0e2541_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_16_32352cd06_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_17_c4e26fd9f_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_18_ad7f27bfb_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Scrolling Right -->
+                    <div class="flex w-max animate-scroll-right group-hover:[animation-play-state:paused]">
+                        <div class="flex items-center gap-12 md:gap-20 pr-12 md:pr-20">
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_1_a2e83be3d_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_20_b444f2e4a_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_21_dee91d503_engeteam_logo.jpg"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_2_324c4a290_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_3_822a78ab9_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_4_31deb7f7b_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_6_b09e62ec3_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_7_4b6839630_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_8_55833c8e6_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_9_2c8b88a90_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-12 md:gap-20 pr-12 md:pr-20" aria-hidden="true">
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_1_a2e83be3d_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_20_b444f2e4a_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_21_dee91d503_engeteam_logo.jpg"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_2_324c4a290_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_3_822a78ab9_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_4_31deb7f7b_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_6_b09e62ec3_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_7_4b6839630_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_8_55833c8e6_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                            <div
+                                class="glass border-white/5 p-3 md:p-5 rounded-lg hover:border-brand-red/20 transition-all duration-300">
+                                <img src="archive/pagina/lgoos/imgi_9_2c8b88a90_image.png"
+                                    class="max-w-[100px] max-h-[45px] md:max-w-[140px] md:max-h-[60px] object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all duration-500 cursor-default">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Strong Divider between Resultados and Autoridade -->
+    <div class="relative h-px bg-gradient-to-r from-transparent via-brand-red/40 to-transparent"></div>
+
+    <!-- Autoridade Section -->
+    <section id="autoridade"
+        class="relative bg-[#040404] py-32 md:py-48 px-8 md:px-20 min-h-screen border-t border-white/5 overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-red/5 via-transparent to-brand-red/3 pointer-events-none">
+        </div>
+        <div
+            class="absolute top-0 right-0 w-full max-w-[1200px] h-[1000px] bg-brand-red/12 rounded-full blur-[200px] -z-10 pointer-events-none translate-x-1/4 -translate-y-1/4">
+        </div>
+
+        <div class="container mx-auto max-w-7xl relative z-10">
+            <!-- Header -->
+            <div class="mb-24 md:mb-32 animate-fade-up">
+                <div
+                    class="inline-flex items-center gap-3 px-3 py-1 mb-10 border border-brand-red/20 rounded-full glass-red">
+                    <div class="w-1.5 h-1.5 bg-brand-red rounded-full"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white pr-2">SKIN IN THE
+                        GAME</span>
+                </div>
+
+                <h2
+                    class="text-4xl md:text-5xl font-black leading-[1.05] tracking-tighter text-white mb-10 text-balance">
+                    Skin in the game não é slogan aqui.<br />
+                    É <span class="italic text-brand-red font-serif drop-shadow-[0_0_30px_rgba(215,38,38,0.3)]">cláusula
+                        contratual.</span>
+                </h2>
+
+                <p class="text-2xl md:text-3xl text-brand-gray font-light max-w-4xl leading-relaxed text-pretty">
+                    Márcio Mariano Junior não vende diagnóstico e some.<br />
+                    Entra na operação. Divide o risco. <span class="text-white font-medium">Responde pelo
+                        resultado.</span>
+                </p>
+            </div>
+
+            <!-- 2 Column Layout -->
+            <div class="grid lg:grid-cols-12 gap-16 lg:gap-24 items-center mb-48">
+
+                <!-- Left: Cinematic Portrait Placeholder -->
+                <div class="lg:col-span-5 relative group animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden relative glass border border-white/5">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/40 to-transparent z-10">
+                        </div>
+                        <div
+                            class="absolute inset-0 bg-brand-red/10 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-1000">
+                        </div>
+                        <!-- Profile Photo -->
+                        <div class="w-full h-full bg-[#0a0a0a] scale-x-[-1] overflow-hidden">
+                            <img src="IMG_9556.png" alt="Márcio Mariano Junior"
+                                class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 group-hover:scale-[1.03]">
+                        </div>
+
+                        <!-- Overlay Details -->
+                        <div class="absolute bottom-10 left-10 z-20">
+                            <p class="text-3xl font-bold text-white tracking-tight">Márcio Mariano Junior</p>
+                            <p class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-red mt-2">SÓCIO
+                                OPERADOR</p>
+                        </div>
+                    </div>
+                    <!-- Decorative blur behind image -->
+                    <div
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[110%] h-[110%] bg-brand-red/20 blur-[100px] -z-10 opacity-50 group-hover:opacity-100 transition-opacity duration-1000">
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="lg:col-span-7 space-y-24 animate-fade-up" style="animation-delay: 0.2s;">
+
+                    <!-- Text Blocks -->
+                    <div class="space-y-16">
+                        <!-- Bloco 1 -->
+                        <div class="border-l-2 border-brand-red/50 pl-8">
+                            <p class="text-2xl font-light text-brand-gray leading-relaxed text-pretty">
+                                <span class="text-white font-medium">Engagement Director</span><br />
+                                Goldratt Brasil South America.
+                            </p>
+                            <p class="text-xl font-light text-brand-gray leading-relaxed mt-4 text-pretty">Criador do
+                                método FARO.</p>
+                            <p class="text-xl font-medium text-white leading-relaxed mt-4 text-pretty">
+                                Sócio operador em holdings industriais,<br />não consultor de relatório.
+                            </p>
+                        </div>
+
+                        <!-- Bloco 2 -->
+                        <div
+                            class="border-l-2 border-white/10 pl-8 hover:border-white/30 transition-colors duration-500">
+                            <p class="text-xl font-light text-brand-gray leading-relaxed text-pretty">
+                                Passou pelos dois lados: executou operações como gestor em grandes empresas, depois
+                                transformou o método em holding.
+                            </p>
+                            <p class="text-xl font-medium text-white leading-relaxed mt-4 text-pretty">
+                                Não fala de fora. Entra, opera e responde pelo resultado.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Credenciais Premium -->
+                    <div>
+                        <span
+                            class="text-[10px] font-bold tracking-[0.3em] uppercase text-brand-gray mb-8 block">CREDENCIAIS
+                            INSTITUCIONAIS</span>
+                        <div class="space-y-6">
+
+                            <div
+                                class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/5 pb-6 group">
+                                <div class="space-y-1">
+                                    <p
+                                        class="text-lg text-white font-bold tracking-tight group-hover:text-brand-red transition-colors duration-500">
+                                        Engagement Director</p>
+                                    <p class="text-sm text-brand-gray font-light">Goldratt Consulting South America</p>
+                                </div>
+                                <div
+                                    class="w-8 h-px bg-white/10 group-hover:bg-brand-red/50 mt-4 sm:mt-0 transition-colors duration-500 hidden sm:block">
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/5 pb-6 group">
+                                <div class="space-y-1">
+                                    <p
+                                        class="text-lg text-white font-bold tracking-tight group-hover:text-brand-red transition-colors duration-500">
+                                        Conselho Executivo</p>
+                                    <p class="text-sm text-brand-gray font-light">IEMI — 40 anos · referência setorial
+                                        nacional</p>
+                                </div>
+                                <div
+                                    class="w-8 h-px bg-white/10 group-hover:bg-brand-red/50 mt-4 sm:mt-0 transition-colors duration-500 hidden sm:block">
+                                </div>
+                            </div>
+
+                            <div
+                                class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/5 pb-6 group">
+                                <div class="space-y-1">
+                                    <p
+                                        class="text-lg text-white font-bold tracking-tight group-hover:text-brand-red transition-colors duration-500">
+                                        Sócio Operador</p>
+                                    <p class="text-sm text-brand-gray font-light">Vehicle Secatto — 2 deals em execução
+                                    </p>
+                                </div>
+                                <div
+                                    class="w-8 h-px bg-white/10 group-hover:bg-brand-red/50 mt-4 sm:mt-0 transition-colors duration-500 hidden sm:block">
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap gap-4 pt-4">
+                                <span
+                                    class="px-5 py-2 border border-white/10 rounded-full text-[10px] font-bold text-brand-gray uppercase tracking-widest hover:border-brand-red/30 hover:text-white transition-colors cursor-default">Harvard</span>
+                                <span
+                                    class="px-5 py-2 border border-white/10 rounded-full text-[10px] font-bold text-brand-gray uppercase tracking-widest hover:border-brand-red/30 hover:text-white transition-colors cursor-default">MIT</span>
+                                <span
+                                    class="px-5 py-2 border border-white/10 rounded-full text-[10px] font-bold text-brand-gray uppercase tracking-widest hover:border-brand-red/30 hover:text-white transition-colors cursor-default">Doutorando
+                                    em Produção</span>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quote Block -->
+            <div class="mb-48 text-center animate-fade-up" style="animation-delay: 0.3s;">
+                <h4
+                    class="text-3xl md:text-4xl font-light tracking-tighter text-white leading-[1.1] text-balance mx-auto max-w-4xl">
+                    “Não vendemos horas.<br />
+                    Abraçamos o problema e<br />
+                    <span
+                        class="font-serif italic text-brand-red drop-shadow-[0_0_30px_rgba(215,38,38,0.4)]">solucionamos
+                        o fluxo.</span>"
+                </h4>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-12 border-t border-white/5 pt-16 animate-fade-up"
+                style="animation-delay: 0.4s;">
+                <div class="text-center md:text-left">
+                    <p class="text-4xl md:text-6xl font-black tracking-tighter text-white mb-3">20<span
+                            class="text-brand-red">+</span> anos</p>
+                    <p class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase">DE OPERAÇÃO</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <p class="text-4xl md:text-6xl font-black tracking-tighter text-white mb-3">1Bi</p>
+                    <p class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase">SKUS GERENCIADOS/DIA</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <p class="text-4xl md:text-6xl font-black tracking-tighter text-white mb-3">R$2B<span
+                            class="text-brand-red">+</span></p>
+                    <p class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase">LUCRO REAL GERADO</p>
+                </div>
+                <div class="text-center md:text-left">
+                    <p
+                        class="text-4xl md:text-6xl font-black tracking-tighter text-brand-red drop-shadow-[0_0_20px_rgba(215,38,38,0.4)] mb-3">
+                        100%</p>
+                    <p class="text-[10px] font-bold text-brand-gray tracking-[0.3em] uppercase">SKIN IN THE GAME</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Final Form Section -->
+    <section id="diagnostico-final"
+        class="relative py-32 md:py-48 px-8 md:px-20 min-h-screen bg-[#090909] border-t border-brand-red/10 overflow-hidden">
+        <!-- Cinematic Background -->
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] mix-blend-overlay pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-br from-brand-red/5 via-transparent to-brand-red/8 pointer-events-none">
+        </div>
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-brand-red/10 rounded-full blur-[200px] -z-10 pointer-events-none">
+        </div>
+
+        <div class="container mx-auto max-w-7xl relative z-10">
+            <div class="grid lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+
+                <!-- Left: Copy & Criteria -->
+                <div class="lg:col-span-6 animate-fade-up" style="animation-delay: 0.1s;">
+                    <div
+                        class="inline-flex items-center gap-3 px-3 py-1 mb-10 border border-brand-red/20 rounded-full glass-red">
+                        <div class="w-1.5 h-1.5 bg-brand-red rounded-full shadow-[0_0_8px_rgba(215,38,38,0.8)]"></div>
+                        <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-white pr-2">DIAGNÓSTICO
+                            ESTRATÉGICO</span>
+                    </div>
+
+                    <h2
+                        class="text-4xl md:text-5xl font-black leading-[1.05] tracking-tighter text-white mb-8 text-balance">
+                        Em até 30 dias,<br />
+                        você sabe <span
+                            class="italic text-brand-red font-serif drop-shadow-[0_0_30px_rgba(215,38,38,0.3)]">onde o
+                            dinheiro está preso.</span>
+                    </h2>
+
+                    <p class="text-2xl md:text-3xl text-brand-gray font-light leading-relaxed mb-20 text-pretty">
+                        Qual é a restrição real.<br />
+                        E a ordem exata dos movimentos.
+                    </p>
+
+                    <!-- Criteria -->
+                    <div>
+                        <span
+                            class="text-[10px] font-bold tracking-[0.3em] uppercase text-white/50 mb-8 block border-b border-white/5 pb-4">EMPRESAS
+                            QUE EXTRAEM MAIS VALOR DO FARO:</span>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:check-circle-bold-duotone"
+                                    class="text-brand-red mt-1 text-lg drop-shadow-[0_0_5px_rgba(215,38,38,0.5)]"></iconify-icon>
+                                <p class="text-lg text-brand-gray font-light text-pretty">Sua empresa fatura a partir de
+                                    R$10M/ano</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:check-circle-bold-duotone"
+                                    class="text-brand-red mt-1 text-lg drop-shadow-[0_0_5px_rgba(215,38,38,0.5)]"></iconify-icon>
+                                <p class="text-lg text-brand-gray font-light text-pretty">Seu caixa não reflete o que o
+                                    contador mostra</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:check-circle-bold-duotone"
+                                    class="text-brand-red mt-1 text-lg drop-shadow-[0_0_5px_rgba(215,38,38,0.5)]"></iconify-icon>
+                                <p class="text-lg text-brand-gray font-light text-pretty">Você quer sequência de
+                                    execução, não slide e recomendação</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:check-circle-bold-duotone"
+                                    class="text-brand-red mt-1 text-lg drop-shadow-[0_0_5px_rgba(215,38,38,0.5)]"></iconify-icon>
+                                <p class="text-lg text-brand-gray font-light text-pretty">Você está disposto a operar
+                                    com sócio, não contratar consultor</p>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <iconify-icon icon="solar:check-circle-bold-duotone"
+                                    class="text-brand-red mt-1 text-lg drop-shadow-[0_0_5px_rgba(215,38,38,0.5)]"></iconify-icon>
+                                <p class="text-lg text-brand-gray font-light text-pretty">Você quer um exit justo ou uma
+                                    empresa que opere sem você</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Enterprise Form -->
+                <div class="lg:col-span-6 animate-fade-up" style="animation-delay: 0.3s;">
+                    <div
+                        class="bg-[#050505]/80 backdrop-blur-2xl border border-white/5 rounded-none p-10 md:p-16 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                        <div
+                            class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-red to-transparent opacity-50">
+                        </div>
+
+                        <form class="space-y-8">
+                            <!-- Basic Info -->
+                            <div class="space-y-6">
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Nome
+                                        completo</label>
+                                    <input type="text"
+                                        class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm"
+                                        placeholder="Ex: Carlos Silva">
+                                </div>
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label
+                                            class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">E-mail
+                                            corporativo</label>
+                                        <input type="email"
+                                            class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm"
+                                            placeholder="carlos@empresa.com.br">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Empresa</label>
+                                        <input type="text"
+                                            class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm"
+                                            placeholder="Nome da empresa">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dropdowns -->
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Cargo</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm appearance-none cursor-pointer">
+                                            <option value="" disabled selected class="text-black">Selecione</option>
+                                            <option value="Dono/Sócio" class="text-black">Dono/Sócio</option>
+                                            <option value="CEO" class="text-black">CEO</option>
+                                            <option value="CFO" class="text-black">CFO</option>
+                                            <option value="COO" class="text-black">COO</option>
+                                            <option value="Diretor Industrial" class="text-black">Diretor Industrial
+                                            </option>
+                                            <option value="Diretor Comercial" class="text-black">Diretor Comercial
+                                            </option>
+                                        </select>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-gray pointer-events-none"></iconify-icon>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Faturamento
+                                        Anual</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm appearance-none cursor-pointer">
+                                            <option value="" disabled selected class="text-black">Selecione</option>
+                                            <option value="R$10M–R$30M" class="text-black">R$10M–R$30M</option>
+                                            <option value="R$30M–R$100M" class="text-black">R$30M–R$100M</option>
+                                            <option value="R$100M–R$300M" class="text-black">R$100M–R$300M</option>
+                                            <option value="R$300M+" class="text-black">R$300M+</option>
+                                        </select>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-gray pointer-events-none"></iconify-icon>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label
+                                        class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Setor</label>
+                                    <div class="relative">
+                                        <select
+                                            class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm appearance-none cursor-pointer">
+                                            <option value="" disabled selected class="text-black">Selecione</option>
+                                            <option value="Indústria" class="text-black">Indústria</option>
+                                            <option value="Distribuição" class="text-black">Distribuição</option>
+                                            <option value="Serviço Complexo" class="text-black">Serviço Complexo
+                                            </option>
+                                            <option value="Outro" class="text-black">Outro</option>
+                                        </select>
+                                        <iconify-icon icon="solar:alt-arrow-down-linear"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-gray pointer-events-none"></iconify-icon>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Textarea -->
+                            <div>
+                                <label
+                                    class="text-[10px] font-bold text-brand-gray tracking-[0.2em] uppercase mb-2 block">Qual
+                                    é o principal sintoma hoje?</label>
+                                <textarea rows="3"
+                                    class="w-full bg-white/5 border border-white/10 text-white px-4 py-4 focus:outline-none focus:border-brand-red/50 transition-colors font-light text-sm resize-none"
+                                    placeholder="Ex: Margem caindo, gargalo na produção, falta de caixa..."></textarea>
+                            </div>
+
+                            <!-- Button -->
+                            <div class="pt-6">
+                                <button type="button"
+                                    class="glow-button h-[64px] w-full bg-brand-red text-white font-bold rounded-sm flex items-center justify-center gap-2 group relative overflow-hidden transition-all duration-300 flex-shrink-0 shadow-[0_0_20px_rgba(215,38,38,0.3)] hover:shadow-[0_0_30px_rgba(215,38,38,0.5)] border-none">
+                                    <div class="flex items-center gap-1.5 z-10">
+                                        <span>Identificar</span>
+                                        <span
+                                            class="hero-rotating-text text-white/90 inline-block text-left w-[120px] transition-opacity duration-300">a
+                                            restrição</span>
+                                    </div>
+                                    <iconify-icon icon="solar:arrow-right-linear"
+                                        class="text-xl group-hover:translate-x-1 transition-transform absolute right-5 z-10"></iconify-icon>
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
+                                    </div>
+                                </button>
+                                <p
+                                    class="text-center text-[9px] text-brand-gray font-bold uppercase tracking-[0.3em] mt-6">
+                                    Análise inicial conduzida diretamente pela operação FARO.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Footer - Moved to actual Footer -->
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section
+        class="relative py-32 md:py-48 px-8 md:px-20 min-h-[70vh] flex items-center justify-center bg-[#050505] border-t border-white/5 overflow-hidden">
+        <!-- Cinematic Background -->
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none z-0">
+        </div>
+        <div
+            class="absolute inset-0 bg-gradient-to-t from-brand-red/8 via-transparent to-brand-red/5 pointer-events-none">
+        </div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-brand-red/15 rounded-full blur-[150px] -z-10 pointer-events-none animate-pulse"
+            style="animation-duration: 8s;"></div>
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-brand-red/50 to-transparent">
+        </div>
+
+        <div class="container mx-auto max-w-4xl relative z-10 text-center animate-fade-up">
+            <!-- Headline -->
+            <h2
+                class="text-4xl md:text-5xl font-serif italic text-white mb-10 leading-[1] drop-shadow-[0_0_40px_rgba(255,255,255,0.1)]">
+                Agendar Diagnóstico FARO
+            </h2>
+
+            <!-- Subheadline -->
+            <div class="max-w-2xl mx-auto mb-16">
+                <p class="text-xl md:text-2xl text-white font-medium tracking-tight mb-4">
+                    Capacidade limitada. Diagnóstico conduzido por equipe sênior.
+                </p>
+                <p class="text-lg md:text-xl text-brand-gray font-light leading-relaxed">
+                    Se não identificarmos oportunidade real de ganho,<br />
+                    você recebe 1 hora de consultoria estratégica gratuita.
+                </p>
+            </div>
+
+            <!-- Button -->
+            <div class="flex justify-center">
+                <a href="#diagnostico-final"
+                    class="glow-button h-[64px] w-full sm:w-[360px] bg-brand-red text-white font-bold rounded-sm flex items-center justify-center gap-2 group relative overflow-hidden transition-all duration-300 shadow-[0_0_20px_rgba(215,38,38,0.3)] hover:shadow-[0_0_30px_rgba(215,38,38,0.5)]">
+                    <div class="flex items-center gap-1.5 z-10">
+                        <span>Identificar</span>
+                        <span
+                            class="hero-rotating-text text-white/90 inline-block text-left w-[120px] transition-opacity duration-300">a
+                            restrição</span>
+                    </div>
+                    <iconify-icon icon="solar:arrow-right-linear"
+                        class="text-xl group-hover:translate-x-1 transition-transform absolute right-5 z-10"></iconify-icon>
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Footer -->
+    <footer class="relative bg-[#030303] border-t border-white/5 py-12 px-8 md:px-20 overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.02] mix-blend-overlay pointer-events-none">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-red/3 to-transparent pointer-events-none"></div>
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-brand-red/30 to-transparent">
+        </div>
+
+        <div class="container mx-auto max-w-7xl relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+
+            <!-- Left: Logo -->
+            <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                <img src="logo%20forsee.svg" alt="Forsee" class="h-10 object-contain mb-3">
+                <p class="text-[9px] font-bold tracking-[0.2em] text-brand-gray uppercase">Holding Técnica de Operações
+                    Industriais</p>
+            </div>
+
+            <!-- Center: Phrase -->
+            <div class="text-center opacity-50 hover:opacity-100 transition-opacity duration-700">
+                <p class="text-sm font-serif italic text-white tracking-widest">Lucro real primeiro.</p>
+            </div>
+
+            <!-- Right: Copyright -->
+            <div class="text-center md:text-right">
+                <p class="text-[10px] font-light tracking-widest text-brand-gray uppercase">
+                    © 2026 Forsee.<br class="md:hidden" /> Todos os direitos reservados.
+                </p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('glass', 'py-4');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('glass', 'py-4');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Hero Button Text Rotation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const rotatingTexts = document.querySelectorAll('.hero-rotating-text');
+            if (rotatingTexts.length > 0) {
+                const words = ['a restrição', 'o gargalo', 'a causa raiz', 'a restrição real'];
+                let wordIndex = 0;
+
+                setInterval(() => {
+                    rotatingTexts.forEach(el => el.style.opacity = '0');
+                    setTimeout(() => {
+                        wordIndex = (wordIndex + 1) % words.length;
+                        rotatingTexts.forEach(el => {
+                            el.textContent = words[wordIndex];
+                            el.style.opacity = '1';
+                        });
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+
+</html>
